@@ -45,6 +45,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: var(--bg);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,7 +73,15 @@ body {
   color: var(--ink);
   line-height: 1.6;
   overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
   position: relative;
+}
+
+.site-main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* ─── GPU-Accelerated Scenic Fixed Background (Mobile + Desktop) ─── */
@@ -100,8 +110,8 @@ body {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(62% 52% at 16% 18%, rgba(5, 12, 30, 0.52), rgba(5, 12, 30, 0.72) 70%),
-    linear-gradient(180deg, rgba(4, 10, 24, 0.56) 0%, rgba(5, 12, 28, 0.68) 46%, rgba(4, 10, 24, 0.86) 100%);
+    radial-gradient(62% 52% at 16% 18%, rgba(5, 12, 30, 0.34), rgba(5, 12, 30, 0.56) 72%),
+    linear-gradient(180deg, rgba(4, 10, 24, 0.36) 0%, rgba(5, 12, 28, 0.54) 46%, rgba(4, 10, 24, 0.78) 100%);
   pointer-events: none;
 }
 
@@ -533,7 +543,8 @@ button {
 /* ─── Hero Section (Full Scenic Midnight Sapphire Backdrop + Android Flagship) ─── */
 .hero-section {
   position: relative;
-  padding-top: 112px;
+  overflow: hidden;
+  padding-top: 104px;
   padding-bottom: 64px;
 }
 
@@ -561,7 +572,7 @@ button {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 44px;
   align-items: center;
 }
@@ -596,12 +607,12 @@ button {
 
 .hero-title {
   margin: 0;
-  font-size: clamp(38px, 5.2vw, 64px);
+  font-size: clamp(32px, 8.2vw, 64px);
   font-weight: 800;
   letter-spacing: -0.036em;
-  line-height: 1.06;
+  line-height: 1.07;
   color: #ffffff;
-  text-shadow: 0 4px 28px rgba(2, 6, 18, 0.45);
+  text-shadow: 0 4px 28px rgba(2, 6, 18, 0.55);
 }
 
 [dir='rtl'] .hero-title {
@@ -650,12 +661,12 @@ button {
 
 .android-ambient-glow {
   position: absolute;
-  inset: 8% -20% 4%;
+  inset: 6% -6% 4%;
   border-radius: 50%;
   background:
     radial-gradient(circle at 40% 35%, rgba(56, 189, 248, 0.34), transparent 60%),
     radial-gradient(circle at 65% 74%, rgba(37, 99, 235, 0.32), transparent 62%);
-  filter: blur(34px);
+  filter: blur(30px);
   pointer-events: none;
   z-index: 0;
 }
@@ -794,7 +805,7 @@ button {
   box-shadow: var(--shadow-card);
   padding: 20px 24px;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   text-align: start;
 }
@@ -911,7 +922,7 @@ button {
 
 .story-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   align-items: center;
 }
@@ -1309,7 +1320,7 @@ button {
 /* ─── Editorial Photography Use-Case Cards ─── */
 .editorial-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
@@ -1403,7 +1414,7 @@ button {
 /* ─── Architectural Developer API Band ─── */
 .api-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   align-items: center;
 }
@@ -1417,7 +1428,7 @@ button {
 
 .api-spec-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 28px 0 0;
 }
@@ -1460,6 +1471,8 @@ button {
 }
 
 .code-window {
+  min-width: 0;
+  max-width: 100%;
   background: rgba(4, 9, 20, 0.92);
   border: 1px solid var(--border-strong);
   border-radius: 20px;
@@ -1520,14 +1533,17 @@ button {
 }
 
 .code-panels {
-  padding: 20px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 18px;
 }
 
 .code-pre {
   margin: 0;
+  max-width: 100%;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.65;
   color: #dbeafe;
   text-align: left;
@@ -1536,7 +1552,7 @@ button {
 /* ─── Reseller Ecosystem ─── */
 .reseller-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }
@@ -1604,7 +1620,7 @@ button {
 
 .plans-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -1699,7 +1715,7 @@ button {
 /* ─── Payments Section ─── */
 .payments-split {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -1759,7 +1775,7 @@ button {
 .payment-badges-grid {
   margin-top: 20px;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -1922,7 +1938,7 @@ button {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -1976,7 +1992,7 @@ button {
 /* ─── Split FAQ Section ─── */
 .faq-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
   align-items: start;
 }
@@ -2095,7 +2111,7 @@ button {
 /* ─── Official Channels ─── */
 .channels-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 
@@ -2191,7 +2207,7 @@ button {
   border: 1px solid rgba(147, 197, 253, 0.3);
   color: #ffffff;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: center;
   box-shadow: 0 28px 64px -18px rgba(2, 6, 18, 0.65);
@@ -2297,7 +2313,7 @@ button {
 
 .api-meta-cards {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -2383,7 +2399,7 @@ button {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
   padding-bottom: 44px;
   border-bottom: 1px solid var(--border);
