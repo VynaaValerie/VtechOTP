@@ -1,20 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "version": 2,
-  "outputDirectory": "public",
   "trailingSlash": false,
-  "functions": {
-    "api/ssr.js": {
-      "maxDuration": 15,
-      "includeFiles": "public/**"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/ssr"
-    }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",
