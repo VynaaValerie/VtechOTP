@@ -1,0 +1,19 @@
+{
+  "name": "vtechotp-landing",
+  "version": "1.0.0",
+  "description": "VTechOTP Global Landing Page — Lightweight SSR Node.js + Vercel with 6-language i18n, Google SEO, Play Store Entity Linking, and AIO/GEO.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "check": "node src/scripts/verify.js"
+  },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "express": "^4.21.2"
+  }
+}
