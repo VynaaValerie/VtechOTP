@@ -189,7 +189,25 @@
     }
   }
 
-  // 4. Escape key closes popovers & restores focus cleanly
+  // 4. Smooth Scroll Reveal (Progressive Enhancement)
+  const reveals = document.querySelectorAll('.reveal');
+  if (reveals.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-ready');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+    );
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  // 5. Escape key closes popovers & restores focus cleanly
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const openSw = document.querySelector('[data-lang-switcher].is-open .lang-trigger');

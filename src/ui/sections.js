@@ -142,7 +142,6 @@ function renderStoryVisual(type) {
 export function renderHomeSections({ locale, dict }) {
   const apiHref = buildLocalePath(locale.code, 'api');
   const resellerHref = buildLocalePath(locale.code, 'reseller');
-  const m = dict.hero.mockup;
 
   const codeSnippets = {
     curl: `curl -s -X POST ${SITE.apiBaseUrl}/orders/create \\
@@ -191,26 +190,13 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
 }`
   };
 
-  const simPresets = [
-    { key: 'us', codeLabel: 'US', flag: FLAGS.us, service: 'WhatsApp Business', country: 'United States', number: '+1 202-555-0148', code: '749 015', server: 'V1 • Smart Line', timer: '18:42' },
-    { key: 'id', codeLabel: 'ID', flag: FLAGS.id, service: 'Telegram', country: 'Indonesia', number: '+62 812-5550-194', code: '482 910', server: 'V3 • Global', timer: '19:15' },
-    { key: 'gb', codeLabel: 'UK', flag: FLAGS.gb, service: 'Google / Gmail', country: 'United Kingdom', number: '+44 7700 900412', code: '618 304', server: 'V2 • Fast Route', timer: '17:58' },
-    { key: 'ae', codeLabel: 'AE', flag: FLAGS.ae, service: 'WhatsApp', country: 'UAE', number: '+971 50 555 0192', code: '903 527', server: 'V1 • Smart Line', timer: '19:04' }
-  ];
-  const initialSimIdx = locale.code === 'id' ? 1 : (locale.code === 'ar' ? 3 : 0);
-  const initialSim = simPresets[initialSimIdx];
-
   return `
-  <!-- 1. HERO (12-Column Asymmetric Split) -->
+  <!-- 1. HERO (12-Column Asymmetric Split + Real Android App) -->
   <section class="hero-section">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow-pill">
-            <span class="status-dot is-blue"></span>
-            <span>${escapeHtml(dict.hero.eyebrow)}</span>
-          </div>
-
           <h1 class="hero-title">
             <span class="block">${escapeHtml(dict.hero.titleLine1)}</span>
             <span class="block">${escapeHtml(dict.hero.titleLine2)}</span>
@@ -229,104 +215,34 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
               <span>${escapeHtml(dict.hero.playCta)}</span>
             </a>
           </div>
-
-          <dl class="hero-metrics">
-            ${dict.hero.trustItems
-              .map(
-                (item) => `<div class="metric-item">
-                  <dt class="metric-label">${escapeHtml(item.label)}</dt>
-                  <dd class="metric-value bidi-ltr">${escapeHtml(item.value)}</dd>
-                </div>`
-              )
-              .join('')}
-          </dl>
         </div>
 
         <div class="hero-stage">
-          <div class="device-stage-wrap">
-            <!-- Interactive Hardware Device Preview -->
-            <div class="device-frame" data-otp-sim>
-              <div class="device-notch" aria-hidden="true"></div>
-              <div class="device-screen">
-                <div class="device-statusbar bidi-ltr">
-                  <span>9:41</span>
-                  <span class="device-brand-mini">VTechOTP v${SITE.version}</span>
-                </div>
-
-                <div class="device-app-header">
-                  <div>
-                    <div class="device-app-title">${escapeHtml(m.headerTitle)}</div>
-                    <div class="device-server-chip" data-sim-server>${escapeHtml(initialSim.server)}</div>
-                  </div>
-                  <span class="device-live-badge">
-                    <span class="status-dot is-green"></span>
-                    <span>${escapeHtml(m.statusDone)}</span>
+          <div class="android-stage-wrap">
+            <div class="android-ambient-glow" aria-hidden="true"></div>
+            <!-- Flagship Android Hardware Bezel with Real VTechOTP App UI -->
+            <div class="android-device">
+              <span class="android-btn-vol" aria-hidden="true"></span>
+              <span class="android-btn-pwr" aria-hidden="true"></span>
+              <div class="android-screen">
+                <div class="android-statusbar bidi-ltr" aria-hidden="true">
+                  <span class="android-time">21:42</span>
+                  <span class="android-punchhole"></span>
+                  <span class="android-status-icons">
+                    <svg width="13" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.2" height="4" rx="0.6"/><rect x="3.5" y="4" width="2.2" height="6" rx="0.6"/><rect x="7" y="2" width="2.2" height="8" rx="0.6"/><rect x="10.5" y="0" width="2.2" height="10" rx="0.6"/></svg>
+                    <svg width="16" height="10" viewBox="0 0 18 10" fill="none"><rect x="0.75" y="0.75" width="14" height="8.5" rx="2" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.5" width="9.5" height="5" rx="0.8" fill="currentColor"/><rect x="15.8" y="3.2" width="1.6" height="3.6" rx="0.6" fill="currentColor"/></svg>
                   </span>
                 </div>
-
-                <!-- Interactive Country / Service Selector -->
-                <div class="sim-tabs" role="tablist" aria-label="${escapeHtml(m.switchHint)}">
-                  ${simPresets
-                    .map(
-                      (p, idx) => `<button type="button" class="sim-tab${idx === initialSimIdx ? ' is-active' : ''}" role="tab" aria-selected="${idx === initialSimIdx ? 'true' : 'false'}"
-                    data-sim-preset="${idx}"
-                    data-service="${escapeHtml(p.service)}"
-                    data-country="${escapeHtml(p.country)}"
-                    data-number="${escapeHtml(p.number)}"
-                    data-code="${escapeHtml(p.code)}"
-                    data-server="${escapeHtml(p.server)}"
-                    data-timer="${escapeHtml(p.timer)}">
-                    ${p.flag}<span>${p.codeLabel}</span>
-                  </button>`
-                    )
-                    .join('')}
-                </div>
-
-                <div class="sim-number-card" aria-live="polite">
-                  <div class="sim-service-row">
-                    <span class="sim-service-name" data-sim-service>${escapeHtml(initialSim.service)}</span>
-                    <span class="sim-country-name" data-sim-country>${escapeHtml(initialSim.country)}</span>
-                  </div>
-                  <div class="sim-phone bidi-ltr" data-sim-number>${escapeHtml(initialSim.number)}</div>
-                  <div class="sim-meta-row">
-                    <span>${escapeHtml(m.timerLabel)}</span>
-                    <span class="sim-timer bidi-ltr" data-sim-timer>${escapeHtml(initialSim.timer)}</span>
-                  </div>
-                </div>
-
-                <div class="sim-otp-box" aria-live="polite">
-                  <div class="sim-otp-label">${escapeHtml(m.codeLabel)}</div>
-                  <div class="sim-otp-row">
-                    <span class="sim-otp-code bidi-ltr" data-sim-code>${escapeHtml(initialSim.code)}</span>
-                    <button type="button" class="sim-copy-btn" data-copy-otp data-label-default="${escapeHtml(m.copyBtn)}" data-label-copied="${escapeHtml(m.copiedBtn)}">
-                      ${ICONS.copy}
-                      <span>${escapeHtml(m.copyBtn)}</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="sim-footer-note">
-                  ${ICONS.shieldCheck}
-                  <span>${escapeHtml(m.refundNote)}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Precision Two-Column Trust Strip (Zero overlap across all viewports) -->
-            <div class="stage-highlights">
-              <div class="stage-card">
-                <div class="float-icon is-blue">${ICONS.shieldCheck}</div>
-                <div>
-                  <div class="float-title">${escapeHtml(m.floatingHealthTitle)}</div>
-                  <div class="float-desc">${escapeHtml(m.floatingHealthDesc)}</div>
-                </div>
-              </div>
-              <div class="stage-card">
-                <div class="float-icon is-green">${ICONS.refreshCcw}</div>
-                <div>
-                  <div class="float-title">${escapeHtml(m.floatingRefundTitle)}</div>
-                  <div class="float-desc">${escapeHtml(m.floatingRefundDesc)}</div>
-                </div>
+                <img
+                  src="/assets/app/vtechotp-android-order.png"
+                  alt="VTechOTP Android App — Completed WhatsApp OTP verification screen"
+                  width="714"
+                  height="1441"
+                  class="android-app-img"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+                <div class="android-gesture-bar" aria-hidden="true"><span></span></div>
               </div>
             </div>
           </div>
@@ -360,7 +276,7 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
       <div class="stories-stack">
         ${dict.stories.items
           .map(
-            (story, idx) => `<article class="story-row${idx % 2 === 1 ? ' is-reversed' : ''}">
+            (story, idx) => `<article class="story-row reveal${idx % 2 === 1 ? ' is-reversed' : ''}">
               <div class="story-copy">
                 <span class="story-tag">${escapeHtml(story.tag)}</span>
                 <h3 class="story-title">${escapeHtml(story.title)}</h3>
@@ -390,7 +306,7 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
         <p class="section-subtitle">${escapeHtml(dict.useCases.subheading)}</p>
       </div>
 
-      <div class="editorial-grid">
+      <div class="editorial-grid reveal">
         ${dict.useCases.cards
           .map((card) => {
             const href =
@@ -726,7 +642,7 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
   <!-- 12. ARCHITECTURAL ROYAL-BLUE CTA BANNER -->
   <section class="section">
     <div class="container">
-      <div class="cta-banner">
+      <div class="cta-banner reveal">
         <div class="cta-banner-copy">
           <h2 class="cta-banner-title">
             <span class="block">${escapeHtml(dict.ctaBanner.titleLine1)}</span>

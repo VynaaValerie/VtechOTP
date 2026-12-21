@@ -102,7 +102,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="${fontUrl}" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=2">
+  <link rel="stylesheet" href="/css/main.css?v=3">
 
   ${jsonLd ? `<script id="vtechotp-jsonld" type="application/ld+json">${jsonLd}</script>` : ''}
 </head>
@@ -257,7 +257,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
     </div>
   </footer>
 
-  <script src="/js/main.js?v=2" defer></script>
+  <script src="/js/main.js?v=3" defer></script>
 </body>
 </html>`;
 }

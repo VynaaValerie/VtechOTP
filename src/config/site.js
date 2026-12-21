@@ -1,7 +1,7 @@
 export const SITE = {
   brandName: 'VTechOTP',
   fullName: 'VTechOTP — Virtual OTP & SMS Verification',
-  defaultUrl: (process.env.SITE_URL || 'https://vtechotp.web.id').replace(/\/+$/, ''),
+  defaultUrl: (process.env.SITE_URL || 'https://vtech.biz.id').replace(/\/+$/, ''),
   webAppUrl: 'https://vtechotp.web.id',
   apiBaseUrl: 'https://vtechotp.web.id/api/v1',
   apiDocsUrl: 'https://vtechotp.web.id/docs',
