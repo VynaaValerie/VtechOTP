@@ -61,18 +61,42 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
   <meta name="robots" content="${isNotFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
   ${isNotFound ? '' : '<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
   <meta name="author" content="${SITE.brandName}">
-  <meta name="theme-color" content="${SITE.themeColor}">
+  <meta name="publisher" content="${SITE.brandName}">
+  <meta name="copyright" content="${SITE.brandName}">
+  <meta name="application-name" content="${SITE.brandName}">
+  <meta name="apple-mobile-web-app-title" content="${SITE.brandName}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="google-play-app" content="app-id=${SITE.playStorePackage}">
+  <meta name="rating" content="general">
+  <meta name="distribution" content="global">
+  <meta name="coverage" content="Worldwide">
+  <meta name="revisit-after" content="3 days">
+  <meta name="theme-color" content="#060d1f">
+  <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
+  ${process.env.GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${escapeHtml(process.env.GOOGLE_SITE_VERIFICATION)}">` : ''}
+  ${process.env.BING_SITE_VERIFICATION ? `<meta name="msvalidate.01" content="${escapeHtml(process.env.BING_SITE_VERIFICATION)}">` : ''}
+  ${process.env.YANDEX_VERIFICATION ? `<meta name="yandex-verification" content="${escapeHtml(process.env.YANDEX_VERIFICATION)}">` : ''}
 
   ${isNotFound ? '' : `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`}
   ${alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${escapeHtml(a.href)}">`).join('\n  ')}
   <link rel="alternate" href="android-app://${SITE.playStorePackage}/https/vtechotp.web.id/">
+  <link rel="alternate" type="text/plain" title="VTechOTP AI Documentation (llms.txt)" href="${escapeHtml(origin)}/llms.txt">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="${escapeHtml(origin)}/sitemap.xml">
+
+  <link rel="preload" as="image" href="/assets/bg/hero-mobile.jpg" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/bg/hero-desktop.jpg" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/app/vtechotp-android-order.png" fetchpriority="high">
 
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="image_src" href="${escapeHtml(ogImage)}">
+  <meta name="thumbnail" content="${escapeHtml(ogImage)}">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE.brandName}">
@@ -91,9 +115,14 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
   <meta property="og:image:alt" content="${escapeHtml(metaObj.title)}">
 
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="${escapeHtml(canonicalUrl)}">
   <meta name="twitter:title" content="${escapeHtml(metaObj.title)}">
   <meta name="twitter:description" content="${escapeHtml(metaObj.description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(metaObj.title)}">
+  <meta name="twitter:app:name:googleplay" content="${SITE.brandName}">
+  <meta name="twitter:app:id:googleplay" content="${SITE.playStorePackage}">
+  <meta name="twitter:app:url:googleplay" content="${SITE.playStoreUrl}">
 
   <meta property="al:android:package" content="${SITE.playStorePackage}">
   <meta property="al:android:app_name" content="${SITE.brandName}">
@@ -102,11 +131,13 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="${fontUrl}" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=3">
+  <link rel="stylesheet" href="/css/main.css?v=4">
 
   ${jsonLd ? `<script id="vtechotp-jsonld" type="application/ld+json">${jsonLd}</script>` : ''}
 </head>
 <body>
+  <div class="page-scenic-bg" aria-hidden="true"></div>
+  <div class="page-scenic-scrim" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">${escapeHtml(dict.nav.skipToContent)}</a>
 
   <header class="site-header">

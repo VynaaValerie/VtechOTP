@@ -143,6 +143,53 @@ export function buildJsonLd({ origin, locale, dict, slug = '' }) {
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` }
     },
     {
+      '@type': 'Service',
+      '@id': `${origin}/#service`,
+      name: 'VTechOTP Global Virtual Phone Numbers & SMS OTP Verification',
+      serviceType: 'Cloud SMS OTP Verification & Virtual Phone Numbers',
+      provider: { '@id': `${origin}/#organization` },
+      areaServed: 'Worldwide',
+      availableChannel: [
+        { '@type': 'ServiceChannel', serviceUrl: SITE.webAppUrl },
+        { '@type': 'ServiceChannel', serviceUrl: SITE.playStoreUrl },
+        { '@type': 'ServiceChannel', serviceUrl: SITE.apiDocsUrl }
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'VTechOTP Verification Products',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Virtual Phone Numbers for SMS OTP (200+ Countries, Servers V1–V4)'
+            }
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Disposable Email OTP Rental'
+            }
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Developer REST API v1 with HMAC-SHA256 Webhooks'
+            }
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'White-Label OTP Reseller Storefront Platform'
+            }
+          }
+        ]
+      }
+    },
+    {
       '@type': 'BreadcrumbList',
       '@id': `${pageUrl}#breadcrumb`,
       itemListElement: breadcrumbs

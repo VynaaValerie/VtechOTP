@@ -33,10 +33,13 @@ app.use(
   })
 );
 
-function setHtmlCache(res) {
+function setHtmlCache(res, origin) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   res.setHeader('Vary', 'Accept-Encoding');
+  if (origin) {
+    res.setHeader('Link', `<${origin}/llms.txt>; rel="alternate"; type="text/plain", <${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"`);
+  }
 }
 
 function sendPage(req, res, localeCode, slug = '') {
@@ -62,7 +65,7 @@ function sendPage(req, res, localeCode, slug = '') {
       contentHtml = renderHomeSections({ locale, dict });
   }
 
-  setHtmlCache(res);
+  setHtmlCache(res, origin);
   res.status(200).send(renderLayout({ origin, locale, dict, slug, contentHtml }));
 }
 

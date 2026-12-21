@@ -112,7 +112,7 @@ export function buildManifestJson() {
       description: 'Global Virtual Phone Numbers, Instant SMS OTP Verification, Developer REST API v1, and White-Label Reseller Platform.',
       start_url: '/',
       display: 'browser',
-      background_color: '#FFFFFF',
+      background_color: '#050b1a',
       theme_color: SITE.themeColor,
       icons: [
         { src: '/assets/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
