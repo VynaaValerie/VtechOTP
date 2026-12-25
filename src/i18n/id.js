@@ -18,18 +18,40 @@ export const id = {
       keywords: 'reseller OTP white label, bisnis toko nomor virtual, panel reseller OTP, domain kustom toko OTP'
     },
     privacy: {
-      title: 'Kebijakan Privasi — VTechOTP',
-      description: 'Kebijakan privasi VTechOTP terkait enkripsi TLS, retensi pesan OTP minimal, keamanan data akun, dan hak hapus akun permanen mandiri.'
+      title: 'Kebijakan Privasi & Penghapusan Akun — VTechOTP',
+      description: 'Kebijakan privasi resmi VTechOTP (id.biz.vtech.otp) terkait enkripsi TLS, retensi pesan OTP minimal, kepatuhan Data Safety Google Play, serta cara hapus akun dan data.'
     },
     terms: {
       title: 'Syarat Layanan & Kebijakan Auto-Refund — VTechOTP',
       description: 'Syarat & Ketentuan VTechOTP mengenai nomor virtual sementara, garansi auto-refund atomik 100%, kebijakan saldo Koin, dan larangan penyalahgunaan.'
+    },
+    help: {
+      title: 'Pusat Bantuan & Penghapusan Data — VTechOTP',
+      description: 'Pusat Bantuan resmi VTechOTP: panduan auto-refund 100%, bantuan deposit QRIS/USDT, serta formulir resmi penghapusan sebagian data atau akun sesuai kebijakan Google Play.'
+    },
+    'delete-account': {
+      title: 'Portal Hapus Akun & Data — VTechOTP',
+      description: 'Hapus akun VTechOTP (id.biz.vtech.otp) secara permanen atau ajukan penghapusan sebagian data tanpa menutup akun. Tersedia panduan mandiri in-app dan formulir web resmi.'
+    },
+    security: {
+      title: 'Pusat Keamanan, Enkripsi & Domain Resmi — VTechOTP',
+      description: 'Arsitektur keamanan VTechOTP: enkripsi HTTPS/TLS, webhook HMAC-SHA256, ledger saldo atomik, isolasi database reseller multi-tenant, dan daftar domain resmi terverifikasi.'
+    },
+    about: {
+      title: 'Tentang VTechOTP — Identitas Penerbit & Ekosistem Resmi',
+      description: 'Mengenal VTechOTP (id.biz.vtech.otp), pengembang terdaftar DANIEL DWI ADVENTA PUTRA, prinsip rekayasa 4 server OTP, ekosistem domain resmi, dan disambiguasi merek.'
+    },
+    contact: {
+      title: 'Kontak & Saluran Bantuan Resmi — VTechOTP',
+      description: 'Hubungi VTechOTP hanya lewat saluran resmi terverifikasi: security@vtechotp.web.id, Admin WhatsApp resmi, Bot Telegram @vtechotp_bot, dan Channel @VTechOTP_SMS.'
     }
   },
   nav: {
     features: 'Platform',
     api: 'Developer API',
     reseller: 'Reseller',
+    security: 'Keamanan',
+    help: 'Bantuan',
     payments: 'Pembayaran',
     faq: 'FAQ',
     login: 'Buka Web App',
@@ -339,13 +361,18 @@ export const id = {
       webApp: 'Dashboard Web',
       playStore: 'Aplikasi Android (Play Store)',
       telegramBot: 'Bot Telegram',
+      aboutPage: 'Tentang VTechOTP',
       apiPage: 'Developer API v1',
       apiDocs: 'Dokumentasi API Interaktif',
       resellerPage: 'Reseller White-Label',
       llmsTxt: 'Dokumentasi AI (llms.txt)',
+      helpPage: 'Pusat Bantuan',
+      contactPage: 'Kontak Resmi',
       channel: 'Channel Telegram',
       whatsapp: 'Bantuan WhatsApp',
       privacy: 'Kebijakan Privasi',
+      deleteAccount: 'Hapus Akun & Data',
+      securityPage: 'Pusat Keamanan',
       terms: 'Syarat & Kebijakan Refund'
     },
     updated: 'Pembaruan terakhir',

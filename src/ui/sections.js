@@ -1,7 +1,7 @@
 import { SITE } from '../config/site.js';
 import { buildLocalePath } from '../i18n/index.js';
 import { escapeHtml } from './layout.js';
-import { ICONS, FLAGS } from './icons.js';
+import { ICONS } from './icons.js';
 
 function renderStoryVisual(type) {
   if (type === 'servers') {
@@ -142,6 +142,7 @@ function renderStoryVisual(type) {
 export function renderHomeSections({ locale, dict }) {
   const apiHref = buildLocalePath(locale.code, 'api');
   const resellerHref = buildLocalePath(locale.code, 'reseller');
+  const helpHref = buildLocalePath(locale.code, 'help');
 
   const codeSnippets = {
     curl: `curl -s -X POST ${SITE.apiBaseUrl}/orders/create \\
@@ -316,14 +317,6 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
                   ? apiHref
                   : resellerHref;
             const external = card.hrefType === 'play';
-            const simPresets = [
-    { key: 'us', codeLabel: 'US', flag: FLAGS.us, service: 'WhatsApp Business', country: 'United States', number: '+1 202-555-0148', code: '749 015', server: 'V1 • Smart Line', timer: '18:42' },
-    { key: 'id', codeLabel: 'ID', flag: FLAGS.id, service: 'Telegram', country: 'Indonesia', number: '+62 812-5550-194', code: '482 910', server: 'V3 • Global', timer: '19:15' },
-    { key: 'gb', codeLabel: 'UK', flag: FLAGS.gb, service: 'Google / Gmail', country: 'United Kingdom', number: '+44 7700 900412', code: '618 304', server: 'V2 • Fast Route', timer: '17:58' },
-    { key: 'ae', codeLabel: 'AE', flag: FLAGS.ae, service: 'WhatsApp', country: 'UAE', number: '+971 50 555 0192', code: '903 527', server: 'V1 • Smart Line', timer: '19:04' }
-  ];
-  const initialSimIdx = locale.code === 'id' ? 1 : (locale.code === 'ar' ? 3 : 0);
-  const initialSim = simPresets[initialSimIdx];
 
   return `<article class="editorial-card">
               <div class="editorial-media">
@@ -588,6 +581,10 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
             <a href="${SITE.playStoreUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full btn-sm">
               ${ICONS.playStore}
               <span>${escapeHtml(dict.hero.playCta)}</span>
+            </a>
+            <a href="${helpHref}" class="btn btn-secondary btn-full btn-sm">
+              ${ICONS.helpCircle}
+              <span>${escapeHtml(dict.footer.links.helpPage)}</span>
             </a>
           </div>
         </div>

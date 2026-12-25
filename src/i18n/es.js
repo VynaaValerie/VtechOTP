@@ -18,18 +18,40 @@ export const es = {
       keywords: 'revendedor números virtuales, tienda OTP marca blanca, panel revendedor SMS OTP'
     },
     privacy: {
-      title: 'Política de Privacidad — VTechOTP',
-      description: 'Cómo protege VTechOTP tus datos con cifrado TLS, retención mínima de SMS OTP y eliminación permanente de cuenta.'
+      title: 'Política de Privacidad y Eliminación de Cuenta — VTechOTP',
+      description: 'Cómo protege VTechOTP (id.biz.vtech.otp) tus datos con cifrado TLS, retención mínima de SMS OTP y eliminación permanente de cuenta.'
     },
     terms: {
       title: 'Términos de Servicio y Reembolso Automático — VTechOTP',
       description: 'Términos de VTechOTP sobre números virtuales temporales, reembolso atómico del 100% y política de tolerancia cero contra el abuso.'
+    },
+    help: {
+      title: 'Centro de Ayuda y Eliminación de Datos — VTechOTP',
+      description: 'Centro de ayuda oficial de VTechOTP: guías de reembolso automático, depósitos USDT/QRIS y solicitudes de eliminación de cuenta o datos.'
+    },
+    'delete-account': {
+      title: 'Portal de Eliminación de Cuenta y Datos — VTechOTP',
+      description: 'Elimina tu cuenta VTechOTP (id.biz.vtech.otp) permanentemente o solicita el borrado de datos específicos sin cerrar tu cuenta.'
+    },
+    security: {
+      title: 'Seguridad, Cifrado y Dominios Verificados — VTechOTP',
+      description: 'Arquitectura de seguridad de VTechOTP: HTTPS/TLS, webhooks HMAC-SHA256, balance atómico, aislamiento multi-tenant y dominios oficiales.'
+    },
+    about: {
+      title: 'Acerca de VTechOTP — Plataforma e Identidad Oficial',
+      description: 'Conoce VTechOTP (id.biz.vtech.otp), principios de ingeniería en 4 servidores OTP, dominios oficiales y aclaración de marca.'
+    },
+    contact: {
+      title: 'Contacto y Canales Oficiales — VTechOTP',
+      description: 'Contacta con VTechOTP únicamente por canales verificados: security@vtechotp.web.id, WhatsApp Admin, @vtechotp_bot y @VTechOTP_SMS.'
     }
   },
   nav: {
     features: 'Plataforma',
     api: 'API Dev',
     reseller: 'Revendedores',
+    security: 'Seguridad',
+    help: 'Ayuda',
     payments: 'Pagos',
     faq: 'FAQ',
     login: 'Abrir Web App',
@@ -335,13 +357,18 @@ export const es = {
       webApp: 'Panel Web',
       playStore: 'App Android (Google Play)',
       telegramBot: 'Bot de Telegram',
+      aboutPage: 'Acerca de VTechOTP',
       apiPage: 'API REST v1',
       apiDocs: 'Documentación API',
       resellerPage: 'Revendedores Marca Blanca',
       llmsTxt: 'Docs IA (llms.txt)',
+      helpPage: 'Centro de Ayuda',
+      contactPage: 'Contacto Oficial',
       channel: 'Canal de Telegram',
       whatsapp: 'Soporte WhatsApp',
       privacy: 'Política de Privacidad',
+      deleteAccount: 'Eliminar Cuenta y Datos',
+      securityPage: 'Seguridad y Confianza',
       terms: 'Términos y Reembolsos'
     },
     updated: 'Última actualización',

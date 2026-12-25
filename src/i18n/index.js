@@ -4,7 +4,7 @@ import { es } from './es.js';
 import { pt } from './pt.js';
 import { ru } from './ru.js';
 import { ar } from './ar.js';
-import { LOCALES, LOCALE_MAP } from '../config/site.js';
+import { LOCALES, LOCALE_MAP, ID_CANONICAL_SLUGS } from '../config/site.js';
 
 const DICTS = { en, id, es, pt, ru, ar };
 
@@ -22,6 +22,9 @@ export function buildLocalePath(localeCode, slug = '') {
   const cleanSlug = String(slug || '').replace(/^\/+|\/+$/g, '');
   if (localeCode === 'en') {
     return cleanSlug ? `/${cleanSlug}` : '/';
+  }
+  if (localeCode === 'id' && cleanSlug && ID_CANONICAL_SLUGS[cleanSlug]) {
+    return ID_CANONICAL_SLUGS[cleanSlug];
   }
   if (!cleanSlug) return `/${localeCode}`;
   return `/${localeCode}/${cleanSlug}`;

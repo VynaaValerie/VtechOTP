@@ -18,7 +18,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
     : (dict.meta[slug || 'home'] || dict.meta.home);
   const canonicalUrl = `${origin}${buildLocalePath(locale.code, slug)}`;
   const alternates = isNotFound ? [] : buildAlternates(origin, slug);
-  const ogImage = `${origin}/assets/editorial/og-cover.jpg`;
+  const ogImage = `${origin}${SITE.ogImagePath}`;
   const jsonLd = isNotFound ? '' : buildJsonLd({ origin, locale, dict, slug });
   const isRtl = locale.dir === 'rtl';
 
@@ -29,6 +29,11 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
   const homeHref = buildLocalePath(locale.code, '');
   const apiHref = buildLocalePath(locale.code, 'api');
   const resellerHref = buildLocalePath(locale.code, 'reseller');
+  const helpHref = buildLocalePath(locale.code, 'help');
+  const deleteAccountHref = buildLocalePath(locale.code, 'delete-account');
+  const securityHref = buildLocalePath(locale.code, 'security');
+  const aboutHref = buildLocalePath(locale.code, 'about');
+  const contactHref = buildLocalePath(locale.code, 'contact');
   const privacyHref = buildLocalePath(locale.code, 'privacy');
   const termsHref = buildLocalePath(locale.code, 'terms');
 
@@ -36,8 +41,8 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
     { href: slug ? `${homeHref}#platform` : '#platform', label: dict.nav.features, active: false },
     { href: apiHref, label: dict.nav.api, active: slug === 'api' },
     { href: resellerHref, label: dict.nav.reseller, active: slug === 'reseller' },
-    { href: slug ? `${homeHref}#payments` : '#payments', label: dict.nav.payments, active: false },
-    { href: slug ? `${homeHref}#faq` : '#faq', label: dict.nav.faq, active: false }
+    { href: securityHref, label: dict.nav.security || 'Security', active: slug === 'security' },
+    { href: helpHref, label: dict.nav.help || 'Help', active: slug === 'help' || slug === 'delete-account' }
   ];
 
   const langMenuItems = LOCALES.map((l) => {
@@ -60,7 +65,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
   ${metaObj.keywords ? `<meta name="keywords" content="${escapeHtml(metaObj.keywords)}">` : ''}
   <meta name="robots" content="${isNotFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
   ${isNotFound ? '' : '<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
-  <meta name="author" content="${SITE.brandName}">
+  <meta name="author" content="${SITE.developerName}">
   <meta name="publisher" content="${SITE.brandName}">
   <meta name="copyright" content="${SITE.brandName}">
   <meta name="application-name" content="${SITE.brandName}">
@@ -88,7 +93,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
 
   <link rel="preload" as="image" href="/assets/bg/hero-mobile.jpg" media="(max-width: 767px)" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/bg/hero-desktop.jpg" media="(min-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="/assets/app/vtechotp-android-order.png" fetchpriority="high">
+  ${!slug && !isNotFound ? '<link rel="preload" as="image" href="/assets/app/vtechotp-android-order.png" fetchpriority="high">' : ''}
 
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
@@ -131,7 +136,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="${fontUrl}" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=5">
+  <link rel="stylesheet" href="/css/main.css?v=6">
 
   ${jsonLd ? `<script id="vtechotp-jsonld" type="application/ld+json">${jsonLd}</script>` : ''}
 </head>
@@ -245,6 +250,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
             <li><a href="${SITE.webAppUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.footer.links.webApp)}</a></li>
             <li><a href="${SITE.playStoreUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.footer.links.playStore)}</a></li>
             <li><a href="${SITE.telegramBotUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.footer.links.telegramBot)}</a></li>
+            <li><a href="${aboutHref}">${escapeHtml(dict.footer.links.aboutPage)}</a></li>
           </ul>
         </div>
 
@@ -261,9 +267,10 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
         <div class="footer-col">
           <h3 class="footer-heading">${escapeHtml(dict.footer.colEcosystem)}</h3>
           <ul class="footer-links">
+            <li><a href="${helpHref}">${escapeHtml(dict.footer.links.helpPage)}</a></li>
+            <li><a href="${contactHref}">${escapeHtml(dict.footer.links.contactPage)}</a></li>
             <li><a href="${SITE.telegramChannelUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.footer.links.channel)}</a></li>
             <li><a href="${SITE.whatsappSupportUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.footer.links.whatsapp)}</a></li>
-            <li><a href="mailto:${SITE.supportEmail}" class="bidi-ltr">${SITE.supportEmail}</a></li>
           </ul>
         </div>
 
@@ -271,8 +278,9 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
           <h3 class="footer-heading">${escapeHtml(dict.footer.colLegal)}</h3>
           <ul class="footer-links">
             <li><a href="${privacyHref}">${escapeHtml(dict.footer.links.privacy)}</a></li>
+            <li><a href="${deleteAccountHref}">${escapeHtml(dict.footer.links.deleteAccount)}</a></li>
+            <li><a href="${securityHref}">${escapeHtml(dict.footer.links.securityPage)}</a></li>
             <li><a href="${termsHref}">${escapeHtml(dict.footer.links.terms)}</a></li>
-            <li><a href="/sitemap.xml">Sitemap XML</a></li>
           </ul>
         </div>
       </div>
@@ -288,7 +296,7 @@ export function renderLayout({ origin, locale, dict, slug = '', contentHtml, isN
     </div>
   </footer>
 
-  <script src="/js/main.js?v=3" defer></script>
+  <script src="/js/main.js?v=4" defer></script>
 </body>
 </html>`;
 }

@@ -1,8 +1,10 @@
 export const SITE = {
   brandName: 'VTechOTP',
   fullName: 'VTechOTP — Virtual OTP & SMS Verification',
+  developerName: 'DANIEL DWI ADVENTA PUTRA',
   defaultUrl: (process.env.SITE_URL || 'https://vtech.biz.id').replace(/\/+$/, ''),
   webAppUrl: 'https://vtechotp.web.id',
+  mobileAppDomainUrl: 'https://app.otp.vtech.biz.id',
   apiBaseUrl: 'https://vtechotp.web.id/api/v1',
   apiDocsUrl: 'https://vtechotp.web.id/docs',
   starterKitUrl: 'https://vtechotp.web.id/downloads/vtechotp-developer-kit.zip',
@@ -14,11 +16,13 @@ export const SITE = {
   telegramChannelUrl: 'https://t.me/VTechOTP_SMS',
   telegramChannelHandle: '@VTechOTP_SMS',
   whatsappSupportUrl: 'https://wa.me/6282389924037',
+  whatsappNumberDisplay: '+62 823-8992-4037',
   supportEmail: 'security@vtechotp.web.id',
   playAppSigningSha256: process.env.PLAY_APP_SIGNING_SHA256 || '',
   themeColor: '#2563EB',
-  lastUpdated: '2026-12-21',
+  lastUpdated: '2026-12-25',
   version: '2.33',
+  ogImagePath: '/assets/editorial/og-cover.jpg?v=2',
   metrics: {
     countries: '200+',
     services: '500+',
@@ -39,7 +43,29 @@ export const LOCALES = [
 
 export const LOCALE_MAP = Object.fromEntries(LOCALES.map((l) => [l.code, l]));
 
-export const PAGE_SLUGS = ['', 'api', 'reseller', 'privacy', 'terms'];
+export const PAGE_SLUGS = [
+  '',
+  'api',
+  'reseller',
+  'help',
+  'delete-account',
+  'security',
+  'about',
+  'contact',
+  'privacy',
+  'terms'
+];
+
+// Native Indonesian top-level canonical URLs (includes exact Google Play Data Safety URLs)
+export const ID_CANONICAL_SLUGS = {
+  privacy: '/kebijakan-privasi',
+  help: '/pusat-bantuan',
+  'delete-account': '/hapus-akun',
+  terms: '/syarat-ketentuan',
+  security: '/keamanan',
+  about: '/tentang-kami',
+  contact: '/kontak'
+};
 
 const SAFE_HOST_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+(?::\d{1,5})?$/i;
 

@@ -18,18 +18,40 @@ export const ru = {
       keywords: 'реселлер виртуальных номеров, магазин OTP под своим брендом, white label SMS API'
     },
     privacy: {
-      title: 'Политика конфиденциальности — VTechOTP',
-      description: 'Как VTechOTP защищает данные с помощью TLS-шифрования, минимального хранения СМС и самостоятельного удаления аккаунта.'
+      title: 'Политика конфиденциальности и удаление аккаунта — VTechOTP',
+      description: 'Как VTechOTP (id.biz.vtech.otp) защищает данные с помощью TLS-шифрования, минимального хранения СМС и удаления аккаунта.'
     },
     terms: {
       title: 'Условия использования и политика автовозврата — VTechOTP',
       description: 'Правила VTechOTP: временные облачные номера, 100% атомарный автовозврат при отсутствии СМС и запрет злоупотреблений.'
+    },
+    help: {
+      title: 'Центр помощи и удаление данных — VTechOTP',
+      description: 'Официальный центр поддержки VTechOTP: автовозврат 100%, пополнение USDT/QRIS и подача запроса на удаление аккаунта или данных.'
+    },
+    'delete-account': {
+      title: 'Портал удаления аккаунта и данных — VTechOTP',
+      description: 'Удалите аккаунт VTechOTP (id.biz.vtech.otp) навсегда или запросите удаление отдельных данных без закрытия аккаунта.'
+    },
+    security: {
+      title: 'Безопасность, шифрование и официальные домены — VTechOTP',
+      description: 'Архитектура безопасности VTechOTP: HTTPS/TLS, HMAC-SHA256 вебхуки, атомарный баланс, изоляция БД реселлеров и проверенные домены.'
+    },
+    about: {
+      title: 'О платформе VTechOTP — Официальная информация',
+      description: 'О VTechOTP (id.biz.vtech.otp): 4 OTP-сервера, инженерные принципы, официальные домены и разграничение бренда.'
+    },
+    contact: {
+      title: 'Официальные контакты и поддержка — VTechOTP',
+      description: 'Свяжитесь с VTechOTP только через проверенные каналы: security@vtechotp.web.id, WhatsApp Admin, @vtechotp_bot и @VTechOTP_SMS.'
     }
   },
   nav: {
     features: 'Платформа',
     api: 'REST API',
     reseller: 'Реселлерам',
+    security: 'Безопасность',
+    help: 'Помощь',
     payments: 'Оплата',
     faq: 'FAQ',
     login: 'Открыть Web App',
@@ -335,13 +357,18 @@ export const ru = {
       webApp: 'Web-кабинет',
       playStore: 'Android App (Google Play)',
       telegramBot: 'Telegram-бот',
+      aboutPage: 'О VTechOTP',
       apiPage: 'Developer API v1',
       apiDocs: 'Документация API',
       resellerPage: 'Реселлерам White-Label',
       llmsTxt: 'AI Docs (llms.txt)',
+      helpPage: 'Центр помощи',
+      contactPage: 'Контакты',
       channel: 'Telegram-канал',
       whatsapp: 'Поддержка WhatsApp',
       privacy: 'Конфиденциальность',
+      deleteAccount: 'Удаление аккаунта',
+      securityPage: 'Безопасность',
       terms: 'Условия и возврат'
     },
     updated: 'Обновлено',

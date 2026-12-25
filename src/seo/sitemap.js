@@ -54,7 +54,10 @@ export function buildSitemapXml(origin) {
   const urls = [];
 
   for (const slug of PAGE_SLUGS) {
-    const priority = slug === '' ? '1.0' : (slug === 'api' || slug === 'reseller' ? '0.9' : '0.5');
+    let priority = '0.7';
+    if (slug === '') priority = '1.0';
+    else if (slug === 'api' || slug === 'reseller') priority = '0.9';
+    else if (slug === 'help' || slug === 'security' || slug === 'about') priority = '0.8';
     const changefreq = slug === '' ? 'weekly' : 'monthly';
 
     for (const loc of LOCALES) {

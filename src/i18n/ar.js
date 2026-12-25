@@ -18,18 +18,40 @@ export const ar = {
       keywords: 'موزع أرقام افتراضية, متجر OTP بعلامة تجارية خاصة, لوحة موزع SMS OTP'
     },
     privacy: {
-      title: 'سياسة الخصوصية — VTechOTP',
-      description: 'كيف تحمي VTechOTP بياناتك بتشفير TLS والاحتفاظ الأدنى برسائل OTP وحذف الحساب نهائياً بشكل ذاتي.'
+      title: 'سياسة الخصوصية وحذف الحساب — VTechOTP',
+      description: 'كيف تحمي VTechOTP (id.biz.vtech.otp) بياناتك بتشفير TLS والاحتفاظ الأدنى برسائل OTP وحذف الحساب نهائياً.'
     },
     terms: {
       title: 'شروط الخدمة وسياسة الاسترداد التلقائي — VTechOTP',
       description: 'شروط استخدام VTechOTP للأرقام الافتراضية المؤقتة وضمان الاسترداد التلقائي بنسبة 100% وسياسة منع إساءة الاستخدام.'
+    },
+    help: {
+      title: 'مركز المساعدة وحذف البيانات — VTechOTP',
+      description: 'مركز المساعدة الرسمي لمنصة VTechOTP: أدلة الاسترداد التلقائي، إيداع USDT، وطلبات حذف الحساب والبيانات.'
+    },
+    'delete-account': {
+      title: 'بوابة حذف الحساب والبيانات — VTechOTP',
+      description: 'احذف حسابك في VTechOTP (id.biz.vtech.otp) نهائياً أو اطلب حذف بيانات محددة مع إبقاء الحساب نشطاً.'
+    },
+    security: {
+      title: 'الأمان والتشفير والنطاقات الرسمية — VTechOTP',
+      description: 'بنية الأمان في VTechOTP: تشفير HTTPS/TLS، توقيع HMAC-SHA256، رصيد ذري، عزل قواعد الموزعين والنطاقات الرسمية.'
+    },
+    about: {
+      title: 'عن VTechOTP — المنصة والهوية الرسمية',
+      description: 'تعرف على VTechOTP (id.biz.vtech.otp)، المبادئ الهندسية لخوادم OTP الأربعة، النطاقات الموثقة وتوضيح العلامة التجارية.'
+    },
+    contact: {
+      title: 'التواصل والقنوات الرسمية — VTechOTP',
+      description: 'تواصل مع VTechOTP عبر القنوات الموثقة فقط: security@vtechotp.web.id وواتساب الدعم وبوت تليجرام.'
     }
   },
   nav: {
     features: 'المنصة',
     api: 'واجهة API',
     reseller: 'الموزعون',
+    security: 'الأمان',
+    help: 'المساعدة',
     payments: 'المدفوعات',
     faq: 'الأسئلة',
     login: 'فتح تطبيق الويب',
@@ -335,13 +357,18 @@ export const ar = {
       webApp: 'لوحة الويب',
       playStore: 'تطبيق أندرويد (Google Play)',
       telegramBot: 'بوت تليجرام',
+      aboutPage: 'عن VTechOTP',
       apiPage: 'واجهة API v1',
       apiDocs: 'توثيق API التفاعلي',
       resellerPage: 'موزعو العلامة البيضاء',
       llmsTxt: 'توثيق الذكاء الاصطناعي (llms.txt)',
+      helpPage: 'مركز المساعدة',
+      contactPage: 'التواصل الرسمي',
       channel: 'قناة تليجرام',
       whatsapp: 'دعم واتساب',
       privacy: 'سياسة الخصوصية',
+      deleteAccount: 'حذف الحساب والبيانات',
+      securityPage: 'الأمان والثقة',
       terms: 'الشروط والاسترداد'
     },
     updated: 'آخر تحديث',

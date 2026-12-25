@@ -18,18 +18,40 @@ export const pt = {
       keywords: 'revenda número virtual OTP, loja OTP white label, painel revendedor SMS OTP'
     },
     privacy: {
-      title: 'Política de Privacidade — VTechOTP',
-      description: 'Como a VTechOTP protege dados com criptografia TLS, retenção mínima de SMS OTP e exclusão permanente de conta.'
+      title: 'Política de Privacidade e Exclusão de Conta — VTechOTP',
+      description: 'Como a VTechOTP (id.biz.vtech.otp) protege dados com criptografia TLS, retenção mínima de SMS OTP e exclusão permanente de conta.'
     },
     terms: {
       title: 'Termos de Serviço e Reembolso Automático — VTechOTP',
       description: 'Termos da VTechOTP sobre números virtuais temporários, reembolso atômico de 100% e política de tolerância zero contra abusos.'
+    },
+    help: {
+      title: 'Central de Ajuda e Exclusão de Dados — VTechOTP',
+      description: 'Central de Ajuda oficial VTechOTP: reembolso automático, depósitos USDT/QRIS e solicitação de exclusão de conta ou dados.'
+    },
+    'delete-account': {
+      title: 'Portal de Exclusão de Conta e Dados — VTechOTP',
+      description: 'Exclua sua conta VTechOTP (id.biz.vtech.otp) permanentemente ou solicite a remoção de dados específicos mantendo sua conta ativa.'
+    },
+    security: {
+      title: 'Segurança, Criptografia e Domínios Oficiais — VTechOTP',
+      description: 'Arquitetura de segurança VTechOTP: HTTPS/TLS, webhooks HMAC-SHA256, saldo atômico, banco isolado para revendedores e domínios oficiais.'
+    },
+    about: {
+      title: 'Sobre a VTechOTP — Plataforma e Identidade Oficial',
+      description: 'Conheça a VTechOTP (id.biz.vtech.otp), princípios de engenharia em 4 servidores OTP, domínios verificados e distinção de marca.'
+    },
+    contact: {
+      title: 'Contato e Canais Oficiais — VTechOTP',
+      description: 'Fale com a VTechOTP apenas pelos canais oficiais: security@vtechotp.web.id, WhatsApp Admin, @vtechotp_bot e @VTechOTP_SMS.'
     }
   },
   nav: {
     features: 'Plataforma',
     api: 'API Dev',
     reseller: 'Revenda',
+    security: 'Segurança',
+    help: 'Ajuda',
     payments: 'Pagamentos',
     faq: 'FAQ',
     login: 'Abrir Web App',
@@ -335,13 +357,18 @@ export const pt = {
       webApp: 'Painel Web',
       playStore: 'App Android (Google Play)',
       telegramBot: 'Bot Telegram',
+      aboutPage: 'Sobre a VTechOTP',
       apiPage: 'API REST v1',
       apiDocs: 'Documentação API',
       resellerPage: 'Revenda White-Label',
       llmsTxt: 'Docs IA (llms.txt)',
+      helpPage: 'Central de Ajuda',
+      contactPage: 'Contato Oficial',
       channel: 'Canal Telegram',
       whatsapp: 'Suporte WhatsApp',
       privacy: 'Política de Privacidade',
+      deleteAccount: 'Excluir Conta e Dados',
+      securityPage: 'Segurança e Confiança',
       terms: 'Termos e Reembolso'
     },
     updated: 'Última atualização',

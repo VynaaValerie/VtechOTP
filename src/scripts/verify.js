@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import app from '../app.js';
-import { LOCALES, PAGE_SLUGS, SITE } from '../config/site.js';
+import { LOCALES, PAGE_SLUGS, ID_CANONICAL_SLUGS, SITE } from '../config/site.js';
 import { buildLocalePath } from '../i18n/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -26,7 +26,7 @@ async function run() {
   }
 
   try {
-    // 1. Verify all canonical HTML routes (6 locales x 5 slugs = 30 routes)
+    // 1. Verify all canonical HTML routes (6 locales x 10 slugs = 60 routes)
     const htmlRoutes = [];
     for (const loc of LOCALES) {
       for (const slug of PAGE_SLUGS) {
@@ -96,17 +96,61 @@ async function run() {
       }
     }
 
-    // 2. Verify /en redirects 301 to / (zero duplicate canonical conflict)
-    const enRedir = await fetchText('/en');
-    if (enRedir.status !== 301 || enRedir.headers.get('location') !== '/') {
-      errors.push(`Expected 301 /en -> /, got ${enRedir.status} -> ${enRedir.headers.get('location')}`);
-    }
-    const enApiRedir = await fetchText('/en/api');
-    if (enApiRedir.status !== 301 || enApiRedir.headers.get('location') !== '/api') {
-      errors.push(`Expected 301 /en/api -> /api, got ${enApiRedir.status} -> ${enApiRedir.headers.get('location')}`);
+    // 2. Verify Google Play Data Safety mandatory URLs return direct HTTP 200 with required compliance tokens
+    const playComplianceRoutes = [
+      {
+        path: '/kebijakan-privasi',
+        tokens: [SITE.brandName, SITE.playStorePackage, SITE.developerName, SITE.supportEmail, 'Hapus Akun', 'Retensi']
+      },
+      {
+        path: '/pusat-bantuan',
+        tokens: [SITE.brandName, SITE.playStorePackage, SITE.developerName, SITE.supportEmail, 'Hapus Sebagian Data', 'Hapus Akun']
+      },
+      {
+        path: '/hapus-akun',
+        tokens: [SITE.brandName, SITE.playStorePackage, SITE.developerName, SITE.supportEmail, 'Hapus Akun']
+      },
+      {
+        path: '/delete-account',
+        tokens: [SITE.brandName, SITE.playStorePackage, SITE.developerName, SITE.supportEmail, 'Delete Account']
+      }
+    ];
+
+    for (const check of playComplianceRoutes) {
+      const { status, body } = await fetchText(check.path);
+      if (status !== 200) {
+        errors.push(`Google Play compliance route ${check.path} returned HTTP ${status} (expected 200)`);
+        continue;
+      }
+      for (const token of check.tokens) {
+        if (!body.includes(token)) {
+          errors.push(`Compliance route ${check.path} missing required token "${token}"`);
+        }
+      }
     }
 
-    // 3. Verify all referenced static assets exist & return 200
+    // 3. Verify 301 canonical redirects (zero duplicate canonical conflicts)
+    const expectedRedirects = [
+      ['/en', '/'],
+      ['/en/api', '/api'],
+      ['/en/help', '/help'],
+      ['/privacy-policy', '/privacy'],
+      ['/terms-of-service', '/terms'],
+      ['/help-center', '/help'],
+      ['/support', '/help'],
+      ['/account-deletion', '/delete-account'],
+      ['/data-deletion', '/delete-account'],
+      ...Object.entries(ID_CANONICAL_SLUGS).map(([slug, target]) => [`/id/${slug}`, target])
+    ];
+
+    for (const [fromPath, expectedTo] of expectedRedirects) {
+      const redir = await fetchText(fromPath);
+      if (redir.status !== 301 || redir.headers.get('location') !== expectedTo) {
+        errors.push(`Expected 301 ${fromPath} -> ${expectedTo}, got ${redir.status} -> ${redir.headers.get('location')}`);
+      }
+    }
+
+    // 4. Verify all referenced static assets exist & return 200
     for (const asset of assetPaths) {
       const diskPath = path.join(PUBLIC_DIR, asset);
       if (!fs.existsSync(diskPath)) {
@@ -118,12 +162,15 @@ async function run() {
       }
     }
 
-    // 4. Verify SEO / AIO / Play Store technical endpoints
+    // 5. Verify SEO / AIO / Play Store technical endpoints
     const techEndpoints = [
       { path: '/robots.txt', mustContain: ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Sitemap:', 'llms.txt'] },
-      { path: '/sitemap.xml', mustContain: ['<urlset', 'xhtml:link', 'hreflang="ar"', 'hreflang="x-default"'] },
-      { path: '/llms.txt', mustContain: ['VTechOTP', SITE.playStorePackage, 'VTech Holdings Ltd.'] },
-      { path: '/llms-full.txt', mustContain: ['VTechOTP', SITE.apiBaseUrl, 'HMAC-SHA256', 'stockBalance'] },
+      {
+        path: '/sitemap.xml',
+        mustContain: ['<urlset', 'xhtml:link', 'hreflang="ar"', 'hreflang="x-default"', '/kebijakan-privasi', '/pusat-bantuan', '/hapus-akun']
+      },
+      { path: '/llms.txt', mustContain: ['VTechOTP', SITE.playStorePackage, 'VTech Holdings Ltd.', '/kebijakan-privasi', '/pusat-bantuan'] },
+      { path: '/llms-full.txt', mustContain: ['VTechOTP', SITE.apiBaseUrl, 'HMAC-SHA256', 'stockBalance', SITE.developerName] },
       { path: '/.well-known/assetlinks.json', mustContain: ['['] },
       { path: '/manifest.webmanifest', mustContain: [SITE.playStorePackage, 'VTechOTP'] },
       { path: '/healthz', mustContain: ['"ok":true'] }
@@ -145,7 +192,7 @@ async function run() {
       }
     }
 
-    // 5. Verify 404 returns 404 + noindex + no homepage canonical/JSON-LD
+    // 6. Verify 404 returns 404 + noindex + no homepage canonical/JSON-LD
     const res404 = await fetchText('/nonexistent-route-xyz');
     if (res404.status !== 404) {
       errors.push(`Expected 404 for unknown route, got ${res404.status}`);
@@ -158,7 +205,9 @@ async function run() {
       console.error('VERIFICATION FAILED:\n' + errors.map((e) => ` - ${e}`).join('\n'));
       process.exitCode = 1;
     } else {
-      console.log(`ALL CHECKS PASSED: ${checkedRoutes} canonical HTML routes, 301 /en redirects, ${assetPaths.size} static assets, 7 SEO/AIO endpoints, 404 noindex, 0 emojis, 0 leaks, valid JSON-LD & RTL.`);
+      console.log(
+        `ALL CHECKS PASSED: ${checkedRoutes} canonical HTML routes, ${playComplianceRoutes.length} Google Play Data Safety compliance checks, ${expectedRedirects.length} 301 canonical redirects, ${assetPaths.size} static assets, 7 SEO/AIO endpoints, 404 noindex, 0 emojis, 0 leaks, valid JSON-LD & RTL.`
+      );
     }
   } finally {
     server.close();

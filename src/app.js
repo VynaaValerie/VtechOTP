@@ -2,11 +2,21 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import compression from 'compression';
-import { getOrigin, LOCALE_MAP } from './config/site.js';
+import { getOrigin, LOCALE_MAP, PAGE_SLUGS, ID_CANONICAL_SLUGS } from './config/site.js';
 import { getLocale, getDictionary, detectPreferredLocale } from './i18n/index.js';
 import { renderLayout } from './ui/layout.js';
 import { renderHomeSections } from './ui/sections.js';
-import { renderApiPage, renderResellerPage, renderPrivacyPage, renderTermsPage } from './ui/pages.js';
+import {
+  renderApiPage,
+  renderResellerPage,
+  renderPrivacyPage,
+  renderTermsPage,
+  renderHelpPage,
+  renderDeleteAccountPage,
+  renderSecurityPage,
+  renderAboutPage,
+  renderContactPage
+} from './ui/pages.js';
 import { buildLlmsTxt, buildLlmsFullTxt } from './seo/llms.js';
 import {
   buildRobotsTxt,
@@ -18,6 +28,8 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
+
+const SUBPAGE_SLUGS = PAGE_SLUGS.filter(Boolean);
 
 const app = express();
 app.disable('x-powered-by');
@@ -54,6 +66,21 @@ function sendPage(req, res, localeCode, slug = '') {
       break;
     case 'reseller':
       contentHtml = renderResellerPage({ locale, dict });
+      break;
+    case 'help':
+      contentHtml = renderHelpPage({ locale, dict });
+      break;
+    case 'delete-account':
+      contentHtml = renderDeleteAccountPage({ locale, dict });
+      break;
+    case 'security':
+      contentHtml = renderSecurityPage({ locale, dict });
+      break;
+    case 'about':
+      contentHtml = renderAboutPage({ locale, dict });
+      break;
+    case 'contact':
+      contentHtml = renderContactPage({ locale, dict });
       break;
     case 'privacy':
       contentHtml = renderPrivacyPage({ locale, dict });
@@ -107,7 +134,7 @@ app.get('/manifest.webmanifest', (_req, res) => {
 });
 
 app.get('/healthz', (_req, res) => {
-  res.json({ ok: true, service: 'vtechotp-landing', locales: Object.keys(LOCALE_MAP) });
+  res.json({ ok: true, service: 'vtechotp-landing', locales: Object.keys(LOCALE_MAP), pages: PAGE_SLUGS.length });
 });
 
 // ─── Root Route: Canonical English (zero-redirect crawlability) ───
@@ -115,13 +142,39 @@ app.get('/', (req, res) => {
   sendPage(req, res, 'en', '');
 });
 
+// ─── Direct HTTP 200 Native Indonesian Canonical Routes (Google Play Data Safety URLs) ───
+for (const [slug, idPath] of Object.entries(ID_CANONICAL_SLUGS)) {
+  app.get(idPath, (req, res) => sendPage(req, res, 'id', slug));
+}
+
+// Redirect legacy /id/:slug paths that have native top-level Indonesian canonicals
+for (const [slug, idPath] of Object.entries(ID_CANONICAL_SLUGS)) {
+  app.get(`/id/${slug}`, (_req, res) => res.redirect(301, idPath));
+}
+
 // Redirect /en and /en/:slug permanently to canonical English root paths
 app.get('/en', (_req, res) => res.redirect(301, '/'));
 app.get('/en/:slug', (req, res, next) => {
   const slug = String(req.params.slug || '').toLowerCase();
-  if (!['api', 'reseller', 'privacy', 'terms'].includes(slug)) return next();
+  if (!SUBPAGE_SLUGS.includes(slug)) return next();
   return res.redirect(301, `/${slug}`);
 });
+
+// Helpful permanent aliases for common policy/support URL conventions
+const PERMANENT_ALIASES = {
+  '/privacy-policy': '/privacy',
+  '/terms-of-service': '/terms',
+  '/help-center': '/help',
+  '/support': '/help',
+  '/account-deletion': '/delete-account',
+  '/data-deletion': '/delete-account',
+  '/hapus-data': '/hapus-akun',
+  '/bantuan': '/pusat-bantuan',
+  '/privasi': '/kebijakan-privasi'
+};
+for (const [fromPath, toPath] of Object.entries(PERMANENT_ALIASES)) {
+  app.get(fromPath, (_req, res) => res.redirect(301, toPath));
+}
 
 // Optional auto-language redirect helper (/auto)
 app.get('/auto', (req, res) => {
@@ -130,7 +183,7 @@ app.get('/auto', (req, res) => {
 });
 
 // Canonical English subpage routes
-for (const slug of ['api', 'reseller', 'privacy', 'terms']) {
+for (const slug of SUBPAGE_SLUGS) {
   app.get(`/${slug}`, (req, res) => sendPage(req, res, 'en', slug));
 }
 
@@ -145,7 +198,7 @@ app.get('/:lang/:slug', (req, res, next) => {
   const lang = String(req.params.lang || '').toLowerCase();
   const slug = String(req.params.slug || '').toLowerCase();
   if (!LOCALE_MAP[lang] || lang === 'en') return next();
-  if (!['api', 'reseller', 'privacy', 'terms'].includes(slug)) return next();
+  if (!SUBPAGE_SLUGS.includes(slug)) return next();
   return sendPage(req, res, lang, slug);
 });
 
@@ -158,9 +211,11 @@ app.use((req, res) => {
     <div class="container">
       <p class="eyebrow-text">404</p>
       <h1 class="subpage-title">Page not found</h1>
-      <p class="subpage-desc">The requested URL does not exist on this VTechOTP landing portal.</p>
+      <p class="subpage-desc">The requested URL does not exist on this VTechOTP portal. Use the shortcuts below to return home or visit the Help Center.</p>
       <div class="hero-actions mt-6">
         <a href="/" class="btn btn-primary">Return to Homepage</a>
+        <a href="/help" class="btn btn-secondary">Open Help Center</a>
+        <a href="/pusat-bantuan" class="btn btn-secondary">Pusat Bantuan (ID)</a>
       </div>
     </div>
   </section>`;

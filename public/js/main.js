@@ -111,49 +111,7 @@
     closeMobileDrawer();
   });
 
-  // 2. Interactive Hero OTP Device Simulator
-  const sim = document.querySelector('[data-otp-sim]');
-  if (sim) {
-    const tabs = sim.querySelectorAll('[data-sim-preset]');
-    const elService = sim.querySelector('[data-sim-service]');
-    const elCountry = sim.querySelector('[data-sim-country]');
-    const elNumber = sim.querySelector('[data-sim-number]');
-    const elCode = sim.querySelector('[data-sim-code]');
-    const elServer = sim.querySelector('[data-sim-server]');
-    const elTimer = sim.querySelector('[data-sim-timer]');
-    const copyBtn = sim.querySelector('[data-copy-otp]');
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => {
-          t.classList.remove('is-active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('is-active');
-        tab.setAttribute('aria-selected', 'true');
-
-        if (elService) elService.textContent = tab.dataset.service || '';
-        if (elCountry) elCountry.textContent = tab.dataset.country || '';
-        if (elNumber) elNumber.textContent = tab.dataset.number || '';
-        if (elCode) elCode.textContent = tab.dataset.code || '';
-        if (elServer) elServer.textContent = tab.dataset.server || '';
-        if (elTimer) elTimer.textContent = tab.dataset.timer || '';
-      });
-    });
-
-    wireTabKeyboard(tabs);
-
-    if (copyBtn && elCode) {
-      copyBtn.addEventListener('click', async () => {
-        const cleanCode = (elCode.textContent || '').replace(/\s+/g, '');
-        if (await copyTextSafe(cleanCode)) {
-          flashCopied(copyBtn);
-        }
-      });
-    }
-  }
-
-  // 3. Developer API Code Tabs & Copy Button
+  // 2. Developer API Code Tabs & Copy Button
   const codeRoot = document.querySelector('[data-code-tabs]');
   if (codeRoot) {
     const tabs = codeRoot.querySelectorAll('[data-tab]');
@@ -189,7 +147,128 @@
     }
   }
 
-  // 4. Smooth Scroll Reveal (Progressive Enhancement)
+  // 3. Official Account & Data Deletion Request Composer
+  const composer = document.querySelector('[data-deletion-composer]');
+  if (composer) {
+    const modeBtns = composer.querySelectorAll('[data-del-mode]');
+    const hintData = composer.querySelector('[data-del-hint-data]');
+    const hintAccount = composer.querySelector('[data-del-hint-account]');
+    const scopesWrap = composer.querySelector('[data-del-scopes]');
+    const scopeInputs = composer.querySelectorAll('[data-del-scope]');
+    const accountInput = composer.querySelector('[data-del-account]');
+    const noteInput = composer.querySelector('[data-del-note]');
+    const previewEl = composer.querySelector('[data-del-preview]');
+    const emailLink = composer.querySelector('[data-del-email-link]');
+    const waLink = composer.querySelector('[data-del-wa-link]');
+    const copyBtn = composer.querySelector('[data-del-copy]');
+
+    let currentMode = composer.dataset.defaultMode === 'account' ? 'account' : 'data';
+
+    function updateComposer() {
+      const isAccount = currentMode === 'account';
+      const header = isAccount ? composer.dataset.headerAccount : composer.dataset.headerData;
+      const subject = isAccount ? composer.dataset.subjectAccount : composer.dataset.subjectData;
+      const modeLabel = isAccount ? composer.dataset.labelAccount : composer.dataset.labelData;
+      const accountVal = (accountInput?.value || '').trim() || composer.dataset.placeholderAccount || '[email]';
+      const noteVal = (noteInput?.value || '').trim();
+
+      if (hintData) hintData.hidden = isAccount;
+      if (hintAccount) hintAccount.hidden = !isAccount;
+      if (scopesWrap) scopesWrap.hidden = isAccount;
+
+      const lines = [
+        header,
+        '',
+        `Aplikasi / App: ${composer.dataset.appName} (${composer.dataset.pkg})`,
+        `Developer: ${composer.dataset.dev}`,
+        `Account / Email: ${accountVal}`,
+        `Request Type: ${modeLabel}`
+      ];
+
+      if (!isAccount) {
+        const selected = Array.from(scopeInputs)
+          .filter((el) => el.checked)
+          .map((el) => `- ${el.value}`);
+        if (selected.length) {
+          lines.push('Data Scope:', ...selected);
+        }
+      }
+
+      if (noteVal) {
+        lines.push(`Note: ${noteVal}`);
+      }
+
+      const bodyText = lines.join('\n');
+      if (previewEl) previewEl.textContent = bodyText;
+      if (emailLink) {
+        emailLink.href = `mailto:${composer.dataset.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      }
+      if (waLink) {
+        waLink.href = `${composer.dataset.waBase}?text=${encodeURIComponent(bodyText)}`;
+      }
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.delMode === 'account' ? 'account' : 'data';
+        modeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        updateComposer();
+      });
+    });
+
+    wireTabKeyboard(modeBtns);
+
+    scopeInputs.forEach((cb) => cb.addEventListener('change', updateComposer));
+    if (accountInput) accountInput.addEventListener('input', updateComposer);
+    if (noteInput) noteInput.addEventListener('input', updateComposer);
+
+    if (copyBtn && previewEl) {
+      copyBtn.addEventListener('click', async () => {
+        if (await copyTextSafe(previewEl.textContent || '')) {
+          flashCopied(copyBtn);
+        }
+      });
+    }
+
+    updateComposer();
+  }
+
+  // 4. Sticky Document TOC Active Highlight
+  const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const mapById = new Map();
+    const targets = [];
+    tocLinks.forEach((link) => {
+      const id = (link.getAttribute('href') || '').replace(/^#/, '');
+      const el = id ? document.getElementById(id) : null;
+      if (el) {
+        mapById.set(id, link);
+        targets.push(el);
+      }
+    });
+
+    if (targets.length) {
+      const tocObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const activeLink = mapById.get(entry.target.id);
+            if (!activeLink) return;
+            tocLinks.forEach((l) => l.classList.remove('is-active'));
+            activeLink.classList.add('is-active');
+          });
+        },
+        { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 }
+      );
+      targets.forEach((t) => tocObserver.observe(t));
+    }
+  }
+
+  // 5. Smooth Scroll Reveal (Progressive Enhancement)
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js-ready');
@@ -207,7 +286,7 @@
     reveals.forEach((el) => io.observe(el));
   }
 
-  // 5. Escape key closes popovers & restores focus cleanly
+  // 6. Escape key closes popovers & restores focus cleanly
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const openSw = document.querySelector('[data-lang-switcher].is-open .lang-trigger');

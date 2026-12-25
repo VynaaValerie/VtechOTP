@@ -18,18 +18,40 @@ export const en = {
       keywords: 'OTP reseller platform, white-label virtual number store, SMS OTP reseller panel, custom domain OTP business, VTechOTP reseller'
     },
     privacy: {
-      title: 'Privacy Policy — VTechOTP',
-      description: 'Learn how VTechOTP handles account security, minimal SMS OTP retention, TLS encryption, and self-service permanent account deletion.'
+      title: 'Privacy Policy & Account Deletion — VTechOTP',
+      description: 'Learn how VTechOTP (id.biz.vtech.otp) protects account data with TLS encryption, minimal OTP retention, and Google Play compliant Account & Data Deletion.'
     },
     terms: {
       title: 'Terms of Service & Auto-Refund Policy — VTechOTP',
       description: 'VTechOTP Terms of Service covering temporary virtual cloud numbers, 100% atomic auto-refund protection, balance rules, and strict zero-tolerance abuse policy.'
+    },
+    help: {
+      title: 'Help Center & Data Deletion — VTechOTP',
+      description: 'Official VTechOTP Help Center: SMS OTP auto-refund guides, USDT & QRIS deposit troubleshooting, and Google Play compliant Account & Data Deletion requests.'
+    },
+    'delete-account': {
+      title: 'Account & Data Deletion Portal — VTechOTP',
+      description: 'Delete your VTechOTP (id.biz.vtech.otp) account permanently or request partial data erasure without closing your account. Instant in-app steps and web request builder.'
+    },
+    security: {
+      title: 'Security, Data Safety & Verified Domains — VTechOTP',
+      description: 'Explore VTechOTP security architecture: HTTPS/TLS encryption, HMAC-SHA256 webhooks, atomic balance ledger, multi-tenant reseller isolation, and official verified domains.'
+    },
+    about: {
+      title: 'About VTechOTP — Official Platform & Publisher Identity',
+      description: 'Learn about VTechOTP (id.biz.vtech.otp), our multi-server cloud verification engineering principles, official verified domains, and brand disambiguation.'
+    },
+    contact: {
+      title: 'Official Contact & Support Channels — VTechOTP',
+      description: 'Contact VTechOTP strictly through verified channels: security@vtechotp.web.id, Official WhatsApp Admin, @vtechotp_bot, and @VTechOTP_SMS.'
     }
   },
   nav: {
     features: 'Platform',
     api: 'Developer API',
     reseller: 'Reseller',
+    security: 'Security',
+    help: 'Help Center',
     payments: 'Payments',
     faq: 'FAQ',
     login: 'Open Web App',
@@ -339,13 +361,18 @@ export const en = {
       webApp: 'Web Dashboard',
       playStore: 'Android App (Google Play)',
       telegramBot: 'Telegram Bot',
+      aboutPage: 'About VTechOTP',
       apiPage: 'Developer API v1',
       apiDocs: 'Interactive API Docs',
       resellerPage: 'White-Label Reseller',
       llmsTxt: 'AI Docs (llms.txt)',
+      helpPage: 'Help Center',
+      contactPage: 'Official Contact',
       channel: 'Telegram Channel',
       whatsapp: 'WhatsApp Support',
       privacy: 'Privacy Policy',
+      deleteAccount: 'Delete Account & Data',
+      securityPage: 'Security & Trust',
       terms: 'Terms & Refund Policy'
     },
     updated: 'Last updated',

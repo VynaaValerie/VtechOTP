@@ -1,10 +1,12 @@
 import { SITE, LOCALES } from '../config/site.js';
 import { buildLocalePath } from '../i18n/index.js';
+import { getTrustContent } from '../ui/content/trustContent.js';
 
 export function buildJsonLd({ origin, locale, dict, slug = '' }) {
   const pageUrl = `${origin}${buildLocalePath(locale.code, slug)}`;
   const homeUrl = `${origin}${buildLocalePath(locale.code, '')}`;
   const metaObj = dict.meta[slug || 'home'] || dict.meta.home;
+  const ogImageUrl = `${origin}${SITE.ogImagePath}`;
 
   const breadcrumbs = [
     {
@@ -29,6 +31,7 @@ export function buildJsonLd({ origin, locale, dict, slug = '' }) {
       '@type': 'Organization',
       '@id': `${origin}/#organization`,
       name: SITE.brandName,
+      legalName: SITE.developerName,
       alternateName: ['VTech OTP', 'VTechOTP Platform'],
       url: origin,
       logo: {
@@ -38,7 +41,7 @@ export function buildJsonLd({ origin, locale, dict, slug = '' }) {
         width: 512,
         height: 512
       },
-      image: `${origin}/assets/editorial/og-cover.jpg`,
+      image: ogImageUrl,
       email: SITE.supportEmail,
       description: dict.entitySummary.text,
       contactPoint: [
@@ -79,7 +82,7 @@ export function buildJsonLd({ origin, locale, dict, slug = '' }) {
       installUrl: SITE.playStoreUrl,
       downloadUrl: SITE.playStoreUrl,
       identifier: SITE.playStorePackage,
-      image: `${origin}/assets/editorial/og-cover.jpg`,
+      image: ogImageUrl,
       publisher: { '@id': `${origin}/#organization` },
       offers: {
         '@type': 'Offer',
@@ -132,7 +135,7 @@ export function buildJsonLd({ origin, locale, dict, slug = '' }) {
       ],
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: `${origin}/assets/editorial/og-cover.jpg`,
+        url: ogImageUrl,
         width: 1344,
         height: 756
       },
@@ -214,6 +217,20 @@ export function buildJsonLd({ origin, locale, dict, slug = '' }) {
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
       mainEntity: dict.faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a
+        }
+      }))
+    });
+  } else if (slug === 'help') {
+    const trust = getTrustContent(locale.code);
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: trust.help.faqs.map((item) => ({
         '@type': 'Question',
         name: item.q,
         acceptedAnswer: {

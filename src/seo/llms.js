@@ -22,8 +22,13 @@ export function buildLlmsTxt(origin) {
 - [Global Overview (English)](${origin}/): Full platform overview, interactive capabilities, comparison table, and FAQs.
 - [Developer REST API v1](${origin}/api): Endpoints, authentication, webhook signatures, and integration overview.
 - [White-Label Reseller Platform](${origin}/reseller): Starter Web & Pro Business plans, custom domains, and wholesale tiers.
-- [Privacy Policy](${origin}/privacy): Data security, TLS encryption, minimal OTP retention, and self-service account deletion.
-- [Terms & Auto-Refund Policy](${origin}/terms): Temporary cloud number terms, 100% refund rules, and zero-tolerance abuse policy.
+- [Help Center & Data Deletion (EN)](${origin}/help) / [Pusat Bantuan (ID)](${origin}/pusat-bantuan): Troubleshooting guides, auto-refund rules, and official Google Play Data Deletion request builder.
+- [Account & Data Deletion Portal (EN)](${origin}/delete-account) / [Hapus Akun (ID)](${origin}/hapus-akun): Self-service in-app/web deletion steps, off-app request builder, and retention schedule.
+- [Privacy Policy (EN)](${origin}/privacy) / [Kebijakan Privasi (ID)](${origin}/kebijakan-privasi): Data security, TLS encryption, minimal OTP retention, and Google Play User Data compliance.
+- [Security & Trust Center (EN)](${origin}/security) / [Pusat Keamanan (ID)](${origin}/keamanan): Encryption, HMAC-SHA256 webhooks, multi-tenant database isolation, and verified domains.
+- [About VTechOTP (EN)](${origin}/about) / [Tentang Kami (ID)](${origin}/tentang-kami): Publisher identity (${SITE.developerName}), engineering principles, and entity disambiguation.
+- [Official Contact (EN)](${origin}/contact) / [Kontak Resmi (ID)](${origin}/kontak): Verified support and security channels.
+- [Terms & Auto-Refund Policy (EN)](${origin}/terms) / [Syarat & Ketentuan (ID)](${origin}/syarat-ketentuan): Temporary cloud number terms, 100% refund rules, and zero-tolerance abuse policy.
 - [Complete AI Knowledge Base](${origin}/llms-full.txt): Single-file comprehensive technical & commercial reference for AI assistants.
 
 ## Official Product Links
@@ -144,7 +149,7 @@ Resellers run an independent OTP storefront on an isolated multi-tenant database
 ## 6. Compliance, Security & Legal Policy
 - **Temporary Cloud Nature:** Numbers are non-permanent virtual cloud numbers intended for privacy protection, developer QA automation, and legitimate account verification.
 - **Zero-Tolerance Policy:** Strictly prohibits fraud, phishing, online gambling, illegal loans, identity theft, account takeover, spam, hacking, and money laundering.
-- **Privacy & Self-Service Deletion:** TLS-encrypted transport, minimal OTP retention, zero sale of personal data, and self-service permanent account deletion inside Profile settings.
+- **Privacy, Account Deletion & Data Deletion:** TLS-encrypted transport, minimal OTP retention, zero sale of personal data, instant self-service account deletion inside Profile -> Delete Account, and off-app Account/Data Deletion requests via \`${origin}/kebijakan-privasi\`, \`${origin}/pusat-bantuan\`, \`${origin}/delete-account\`, or \`${SITE.supportEmail}\` (registered developer: ${SITE.developerName}).
 
 ---
 
